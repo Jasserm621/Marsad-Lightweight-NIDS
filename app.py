@@ -6,17 +6,6 @@ Streamlit front-end for the Lightweight Network Intrusion Detection System.
 
 Run with:   streamlit run app.py        (or double-click Marsad.bat)
 
-Architecture notes
-------------------
-* One master ``st.empty()`` placeholder holds the whole dashboard.  Switching
-  between Live and Demo flushes it, bumps ``view_epoch`` and reruns, so no
-  stale element of the previous mode can survive in the DOM.
-* Exactly one body is rendered inside the placeholder: the Bento grid with
-  charts + telemetry table, OR the full-height radar empty state.
-* Every chart, table and download button is keyed with
-  ``<name>_<mode>_<view_epoch>``.
-"""
-
 import base64
 import functools
 import html
